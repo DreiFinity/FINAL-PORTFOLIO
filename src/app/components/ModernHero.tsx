@@ -1,7 +1,35 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Github, Linkedin, Mail, Download, ArrowDown, Sparkles, Code2, Rocket } from 'lucide-react';
+import { featuredProjects } from '../data/projects';
+import { GITHUB_USERNAME, fetchGithubOverview } from '../lib/github';
 
 export function ModernHero() {
+  const [commitCount, setCommitCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchGithubOverview(GITHUB_USERNAME)
+      .then((data) => {
+        if (!cancelled && data.totalContributions > 0) {
+          setCommitCount(data.totalContributions);
+        }
+      })
+      .catch(() => {
+        // Keep fallback indicator if offline
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const heroStats = [
+    { label: 'Projects Completed', value: `${featuredProjects.length}` },
+    {
+      label: 'Code Commits',
+      value: commitCount !== null ? `${commitCount.toLocaleString()}+` : '...',
+    },
+  ];
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -113,7 +141,7 @@ export function ModernHero() {
               {[
                 { icon: Github, href: 'https://github.com/DreiFinity', label: 'GitHub' },
                 { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:vladimaizumi@gmail.com', label: 'Email' },
+                { icon: Mail, href: 'mailto:andreinagba02@gmail.com', label: 'Email' },
               ].map((social, index) => (
                 <motion.a
                   key={index}
@@ -167,14 +195,9 @@ export function ModernHero() {
 
                   {/* Stats */}
                   <div className="grid grid-cols-2 gap-4">
-                    {[
-
-                      { label: 'Projects Completed', value: '3' },
-                      { label: 'Happy Clients', value: '3' },
-                      { label: 'Code Commits', value: '300+' },
-                    ].map((stat, index) => (
+                    {heroStats.map((stat, index) => (
                       <motion.div
-                        key={index}
+                        key={stat.label}
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.8 + index * 0.1 }}

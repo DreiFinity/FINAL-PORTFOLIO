@@ -11,7 +11,7 @@ export function ModernNavigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'github', 'contact'];
       let current = '';
 
       for (const section of sections) {
@@ -23,7 +23,7 @@ export function ModernNavigation() {
           }
         }
       }
-      
+
       if (current) {
         setActiveSection(current);
       }
@@ -47,6 +47,7 @@ export function ModernNavigation() {
     { label: 'About', id: 'about' },
     { label: 'Skills', id: 'skills' },
     { label: 'Projects', id: 'projects' },
+    { label: 'GitHub', id: 'github' },
     { label: 'Contact', id: 'contact' },
   ];
 
@@ -54,11 +55,10 @@ export function ModernNavigation() {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-slate-900/80 backdrop-blur-xl shadow-lg shadow-blue-500/10'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
+        ? 'bg-slate-900/80 backdrop-blur-xl shadow-lg shadow-blue-500/10'
+        : 'bg-transparent'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -70,7 +70,7 @@ export function ModernNavigation() {
             className="flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 font-bold text-2xl"
           >
             <Sparkles className="w-6 h-6 text-blue-400" />
-            Portfolio
+            Kn0x
           </motion.button>
 
           {/* Desktop Navigation */}
@@ -81,11 +81,10 @@ export function ModernNavigation() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item.id)}
-                className={`px-5 py-2 rounded-full transition-all duration-300 relative ${
-                  activeSection === item.id
-                    ? 'text-white'
-                    : 'text-gray-300 hover:text-white'
-                }`}
+                className={`px-5 py-2 rounded-full transition-all duration-300 relative ${activeSection === item.id
+                  ? 'text-white'
+                  : 'text-gray-300 hover:text-white'
+                  }`}
               >
                 {activeSection === item.id && (
                   <motion.div
@@ -124,11 +123,10 @@ export function ModernNavigation() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => scrollToSection(item.id)}
-                  className={`block w-full text-left px-4 py-3 rounded-lg transition-all mb-2 ${
-                    activeSection === item.id
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white'
-                      : 'text-gray-300 hover:bg-white/10'
-                  }`}
+                  className={`block w-full text-left px-4 py-3 rounded-lg transition-all mb-2 ${activeSection === item.id
+                    ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white'
+                    : 'text-gray-300 hover:bg-white/10'
+                    }`}
                 >
                   {item.label}
                 </motion.button>

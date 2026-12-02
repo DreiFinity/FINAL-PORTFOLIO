@@ -75,7 +75,7 @@ export function Footer() {
 
         <div className="border-t border-gray-800 pt-8 text-center">
           <p className="text-gray-400 flex items-center justify-center gap-2">
-            Made with <Heart size={16} className="text-red-500 fill-red-500" /> © {currentYear} Your Name. All rights reserved.
+            Made with <Heart size={16} className="text-red-500 fill-red-500" /> © {currentYear} Kn0x. All rights reserved.
           </p>
         </div>
       </div>

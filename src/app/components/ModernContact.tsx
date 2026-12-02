@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Mail, MapPin, Phone, Send, MessageCircle, Calendar } from 'lucide-react';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useState } from 'react';
 
 export function ModernContact() {
@@ -35,8 +35,8 @@ export function ModernContact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'vladimaizumi@gmail.com',
-      href: 'mailto:vladimaizumi@gmail.com',
+      value: 'andreinagba02@gmail.com',
+      href: 'mailto:andreinagba02@gmail.com',
       gradient: 'from-blue-500 to-cyan-500',
     },
     {
@@ -53,11 +53,6 @@ export function ModernContact() {
       href: null,
       gradient: 'from-blue-500 to-cyan-500',
     },
-  ];
-
-  const quickActions = [
-    { icon: MessageCircle, label: 'Live Chat', gradient: 'from-blue-500 to-cyan-500' },
-    { icon: Calendar, label: 'Schedule Call', gradient: 'from-blue-500 to-cyan-500' },
   ];
 
   return (
@@ -138,43 +133,18 @@ export function ModernContact() {
               </motion.div>
             ))}
 
-            {/* Quick Actions */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {quickActions.map((action, index) => (
-                <motion.button
-                  key={index}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all duration-300 overflow-hidden group"
-                >
-                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${action.gradient} mb-3`}>
-                    <action.icon className="w-5 h-5 text-white" />
-                  </div>
-                  <p className="text-white font-semibold text-sm">{action.label}</p>
-
-                  <div className={`absolute -right-8 -bottom-8 w-24 h-24 bg-gradient-to-br ${action.gradient} rounded-full filter blur-2xl opacity-0 group-hover:opacity-30 transition-opacity duration-300`}></div>
-                </motion.button>
-              ))}
-            </motion.div>
-
             {/* Additional Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
               className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6"
             >
               <h3 className="text-white font-semibold mb-3">Response Time</h3>
               <p className="text-gray-400 text-sm leading-relaxed">
                 I typically respond within 24 hours during weekdays. For urgent matters, feel free to
-                call directly or use the live chat feature.
+                call or email me directly.
               </p>
             </motion.div>
           </div>

@@ -24,7 +24,7 @@ export function ModernFooter() {
   const socialLinks = [
     { icon: Github, href: 'https://github.com/DreiFinity', label: 'GitHub' },
     { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Mail, href: 'mailto:vladimaizumi@gmail.com', label: 'Email' },
+    { icon: Mail, href: 'mailto:andreinagba02@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -42,7 +42,7 @@ export function ModernFooter() {
             viewport={{ once: true }}
           >
             <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-4">
-              DreiFinity
+              Kn0x
             </h3>
             <p className="text-gray-400 leading-relaxed mb-6">
               Full Stack Developer crafting beautiful digital experiences with modern web technologies.
@@ -119,7 +119,7 @@ export function ModernFooter() {
               viewport={{ once: true }}
               className="text-gray-500 text-sm flex items-center gap-2"
             >
-              Made with <Heart className="w-4 h-4 text-red-500 animate-pulse" /> by Your Name ©{' '}
+              Made with <Heart className="w-4 h-4 text-red-500 animate-pulse" /> by Kn0x ©{' '}
               {new Date().getFullYear()}
             </motion.p>
 

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Code2, Palette, Rocket, Users, Award, Target, Zap, Heart } from 'lucide-react';
+import { featuredProjects } from '../data/projects';
 
 export function ModernAbout() {
   const highlights = [
@@ -136,7 +137,7 @@ export function ModernAbout() {
             <div className="grid grid-cols-2 gap-4 pt-6">
               {[
                 { value: '3+', label: 'Years Coding' },
-                { value: '3+', label: 'Projects Built' },
+                { value: `${featuredProjects.length}+`, label: 'Projects Built' },
               ].map((stat, index) => (
                 <div key={index} className="text-center p-4 bg-white/5 rounded-2xl border border-white/10">
                   <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
