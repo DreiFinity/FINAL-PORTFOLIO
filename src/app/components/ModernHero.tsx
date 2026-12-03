@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Github, Linkedin, Mail, Download, ArrowDown, Sparkles, Code2, Rocket } from 'lucide-react';
+import { Github, Linkedin, Facebook, Mail, Download, ArrowDown, Sparkles, Code2, Rocket } from 'lucide-react';
 import { featuredProjects } from '../data/projects';
 import { GITHUB_USERNAME, fetchGithubOverview } from '../lib/github';
 
@@ -140,6 +140,7 @@ export function ModernHero() {
             >
               {[
                 { icon: Github, href: 'https://github.com/DreiFinity', label: 'GitHub' },
+                { icon: Facebook, href: 'https://www.facebook.com/andrei.skie.1', label: 'Facebook' },
                 { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
                 { icon: Mail, href: 'mailto:andreinagba02@gmail.com', label: 'Email' },
               ].map((social, index) => (

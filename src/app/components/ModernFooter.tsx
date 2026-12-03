@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Facebook, Mail, Heart, ArrowUp } from 'lucide-react';
 
 export function ModernFooter() {
   const scrollToTop = () => {
@@ -18,11 +18,14 @@ export function ModernFooter() {
     { label: 'About', id: 'about' },
     { label: 'Skills', id: 'skills' },
     { label: 'Projects', id: 'projects' },
+    { label: 'GitHub', id: 'github' },
+    { label: 'Certificates', id: 'certificates' },
     { label: 'Contact', id: 'contact' },
   ];
 
   const socialLinks = [
     { icon: Github, href: 'https://github.com/DreiFinity', label: 'GitHub' },
+    { icon: Facebook, href: 'https://www.facebook.com/andrei.skie.1', label: 'Facebook' },
     { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
     { icon: Mail, href: 'mailto:andreinagba02@gmail.com', label: 'Email' },
   ];
@@ -41,9 +44,16 @@ export function ModernFooter() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-4">
-              Kn0x
-            </h3>
+            <div className="flex items-center gap-2.5 mb-4">
+              <img
+                src="/favicon.svg?v=3"
+                alt="Kn0x logo"
+                className="w-9 h-9 rounded-lg shadow-md shadow-blue-500/25"
+              />
+              <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+                Kn0x
+              </h3>
+            </div>
             <p className="text-gray-400 leading-relaxed mb-6">
               Full Stack Developer crafting beautiful digital experiences with modern web technologies.
             </p>

@@ -4,6 +4,7 @@ import { ModernAbout } from './components/ModernAbout';
 import { ModernSkills } from './components/ModernSkills';
 import { ModernProjects } from './components/ModernProjects';
 import { ModernGitHubActivity } from './components/ModernGitHubActivity';
+import { ModernCertificates } from './components/ModernCertificates';
 import { ModernContact } from './components/ModernContact';
 import { ModernFooter } from './components/ModernFooter';
 import { BackgroundEffect } from './components/BackgroundEffect';
@@ -18,6 +19,7 @@ export default function App() {
       <ModernSkills />
       <ModernProjects />
       <ModernGitHubActivity />
+      <ModernCertificates />
       <ModernContact />
       <ModernFooter />
     </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export function ModernNavigation() {
@@ -11,7 +11,7 @@ export function ModernNavigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'github', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'github', 'certificates', 'contact'];
       let current = '';
 
       for (const section of sections) {
@@ -48,6 +48,7 @@ export function ModernNavigation() {
     { label: 'Skills', id: 'skills' },
     { label: 'Projects', id: 'projects' },
     { label: 'GitHub', id: 'github' },
+    { label: 'Certificates', id: 'certificates' },
     { label: 'Contact', id: 'contact' },
   ];
 
@@ -67,9 +68,13 @@ export function ModernNavigation() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => scrollToSection('home')}
-            className="flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 font-bold text-2xl"
+            className="flex items-center gap-2.5 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 font-bold text-2xl cursor-pointer"
           >
-            <Sparkles className="w-6 h-6 text-blue-400" />
+            <img
+              src="/favicon.svg?v=3"
+              alt="Kn0x logo"
+              className="w-9 h-9 rounded-lg shadow-md shadow-blue-500/25"
+            />
             Kn0x
           </motion.button>
 
