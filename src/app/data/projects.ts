@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Full-Stack' | 'Web App' | 'Mobile & AI';
+export type ProjectCategory = 'Mobile' | 'Laptop & Desktop' | 'Cross-Platform';
 
 export type ProjectStatus = 'Live' | 'In Development';
 
@@ -73,7 +73,7 @@ export const featuredProjects: Project[] = [
     id: 'honey-dolls-ecommerce',
     title: 'Honey Dolls E-Commerce & Salon Platform',
     subtitle: 'Unified Online Storefront, Booking & Queue Management System',
-    category: 'Full-Stack',
+    category: 'Laptop & Desktop',
     status: 'Live',
     role: 'Full-Stack Developer',
     timeline: 'Deployed',
@@ -172,7 +172,7 @@ export const featuredProjects: Project[] = [
     id: 'marahuyo-hotel-booking',
     title: 'Marahuyo Hotel Booking System',
     subtitle: 'End-to-End Hospitality & Front-Desk Operations Platform',
-    category: 'Web App',
+    category: 'Laptop & Desktop',
     status: 'In Development',
     role: 'Full-Stack Developer',
     timeline: 'Ongoing',
@@ -256,7 +256,7 @@ export const featuredProjects: Project[] = [
     id: 'fitsense',
     title: 'FitSense',
     subtitle: 'AI-Powered Gym Assistant for Real-Time Form Correction & Personalized Guidance',
-    category: 'Mobile & AI',
+    category: 'Mobile',
     status: 'Live',
     role: 'Full-Stack, Mobile & AI Developer',
     timeline: 'Thesis Capstone',
@@ -411,7 +411,7 @@ export const featuredProjects: Project[] = [
     id: 'idify-pro-studio',
     title: 'IDify Pro Studio',
     subtitle: 'AI-Powered ID Photo & 300 DPI Print Layout Studio (Web PWA & Desktop)',
-    category: 'Web App',
+    category: 'Cross-Platform',
     status: 'Live',
     role: 'Solo Full-Stack & Desktop Developer',
     timeline: 'Live Product',
@@ -525,7 +525,7 @@ export const featuredProjects: Project[] = [
     id: 'seacredentials',
     title: 'SeaCredentials',
     subtitle: 'STCW 2010 & MARINA Seafarer Certificate (COP) Management Registry',
-    category: 'Full-Stack',
+    category: 'Cross-Platform',
     status: 'Live',
     role: 'Full-Stack Developer',
     timeline: 'Deployed PWA',
@@ -638,7 +638,7 @@ export const featuredProjects: Project[] = [
     id: 'isidore-animal-clinic',
     title: 'Isidore Animal Clinic',
     subtitle: 'Veterinary Clinic Payments, Appointments & Real-Time Inventory System',
-    category: 'Full-Stack',
+    category: 'Laptop & Desktop',
     status: 'Live',
     role: 'Full-Stack Developer',
     timeline: 'Deployed on Render',

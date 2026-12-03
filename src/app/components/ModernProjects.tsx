@@ -15,10 +15,13 @@ import {
   GitFork,
   Github,
   Globe,
+  Laptop,
   Layers,
   Lightbulb,
   Lock,
+  MonitorSmartphone,
   PlayCircle,
+  Smartphone,
   Sparkles,
   Star,
   X,
@@ -38,7 +41,20 @@ import {
 type FilterOption = 'All' | ProjectCategory;
 type ModalTab = 'overview' | 'features' | 'architecture' | 'video' | 'commits';
 
-const filterOptions: FilterOption[] = ['All', 'Full-Stack', 'Web App', 'Mobile & AI'];
+const filterOptions: FilterOption[] = ['All', 'Mobile', 'Laptop & Desktop', 'Cross-Platform'];
+
+function getCategoryIcon(category: FilterOption) {
+  switch (category) {
+    case 'Mobile':
+      return Smartphone;
+    case 'Laptop & Desktop':
+      return Laptop;
+    case 'Cross-Platform':
+      return MonitorSmartphone;
+    default:
+      return null;
+  }
+}
 
 export function ModernProjects() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
@@ -164,23 +180,23 @@ export function ModernProjects() {
                 ? featuredProjects.length
                 : featuredProjects.filter((p) => p.category === option).length;
             const isActive = activeFilter === option;
+            const CategoryIcon = getCategoryIcon(option);
 
             return (
               <button
                 key={option}
                 type="button"
                 onClick={() => setActiveFilter(option)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border cursor-pointer ${
-                  isActive
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border cursor-pointer ${isActive
                     ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-transparent shadow-lg shadow-purple-500/25'
                     : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10 hover:border-white/20'
-                }`}
+                  }`}
               >
+                {CategoryIcon && <CategoryIcon className="w-4 h-4" />}
                 <span>{option}</span>
                 <span
-                  className={`text-xs px-2 py-0.5 rounded-full ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-gray-400'
-                  }`}
+                  className={`text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-white/10 text-gray-400'
+                    }`}
                 >
                   {count}
                 </span>
@@ -191,9 +207,8 @@ export function ModernProjects() {
 
         {/* Projects Grid */}
         <div
-          className={`grid gap-8 ${
-            filteredProjects.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'
-          }`}
+          className={`grid gap-8 ${filteredProjects.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'
+            }`}
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
@@ -299,21 +314,26 @@ export function ModernProjects() {
                       {/* Status Badge */}
                       <div className="absolute top-4 left-4 z-30 inline-flex items-center gap-2 px-3 py-1 bg-slate-950/75 backdrop-blur-md border border-white/15 rounded-full text-xs font-medium text-white">
                         <span
-                          className={`w-2 h-2 rounded-full ${
-                            project.status === 'Live'
+                          className={`w-2 h-2 rounded-full ${project.status === 'Live'
                               ? 'bg-emerald-400 animate-pulse'
                               : 'bg-amber-400'
-                          }`}
+                            }`}
                         ></span>
                         {project.status}
                       </div>
 
                       {/* Category Badge */}
-                      <div
-                        className={`absolute top-4 right-4 z-30 px-3 py-1 bg-gradient-to-r ${project.gradient} rounded-full text-white text-xs font-semibold shadow-md`}
-                      >
-                        {project.category}
-                      </div>
+                      {(() => {
+                        const BadgeIcon = getCategoryIcon(project.category);
+                        return (
+                          <div
+                            className={`absolute top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r ${project.gradient} rounded-full text-white text-xs font-semibold shadow-md`}
+                          >
+                            {BadgeIcon && <BadgeIcon className="w-3.5 h-3.5" />}
+                            {project.category}
+                          </div>
+                        );
+                      })()}
 
                       {/* Overlay on Hover */}
                       <div className="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center gap-3">
@@ -361,11 +381,10 @@ export function ModernProjects() {
                           <img
                             src={project.logo}
                             alt={`${project.title} logo`}
-                            className={`w-11 h-11 border border-white/15 shrink-0 shadow-md ${
-                              project.logoShape === 'circle'
+                            className={`w-11 h-11 border border-white/15 shrink-0 shadow-md ${project.logoShape === 'circle'
                                 ? 'rounded-full object-cover'
                                 : 'rounded-xl object-contain bg-slate-950/80 p-1'
-                            }`}
+                              }`}
                           />
                         )}
                         <div className="min-w-0">
@@ -565,52 +584,51 @@ export function ModernProjects() {
                         />
                       )}
 
-                  {/* Gallery Navigation (shown automatically when multiple screenshots exist) */}
-                  {selectedProject.gallery.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={handlePrevMedia}
-                        aria-label="Previous screenshot"
-                        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-slate-950/70 border border-white/15 text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleNextMedia}
-                        aria-label="Next screenshot"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-slate-950/70 border border-white/15 text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
-                    </>
-                  )}
-
-                  {/* Banner Caption & Dots */}
-                  <div className="absolute bottom-4 left-6 right-6 z-20 flex items-center justify-between gap-4">
-                    <span className="text-xs text-gray-300 bg-slate-950/70 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full">
-                      {selectedProject.gallery[activeMediaIndex]?.caption}
-                    </span>
-
-                    {selectedProject.gallery.length > 1 && (
-                      <div className="flex items-center gap-1.5">
-                        {selectedProject.gallery.map((media, idx) => (
+                      {/* Gallery Navigation (shown automatically when multiple screenshots exist) */}
+                      {selectedProject.gallery.length > 1 && (
+                        <>
                           <button
-                            key={media.src + idx}
                             type="button"
-                            onClick={() => setActiveMediaIndex(idx)}
-                            aria-label={`View screenshot ${idx + 1}`}
-                            className={`h-2 rounded-full transition-all cursor-pointer ${
-                              idx === activeMediaIndex
-                                ? 'w-6 bg-purple-400'
-                                : 'w-2 bg-white/30 hover:bg-white/60'
-                            }`}
-                          />
-                        ))}
+                            onClick={handlePrevMedia}
+                            aria-label="Previous screenshot"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-slate-950/70 border border-white/15 text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                          >
+                            <ChevronLeft className="w-5 h-5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleNextMedia}
+                            aria-label="Next screenshot"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-slate-950/70 border border-white/15 text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                          >
+                            <ChevronRight className="w-5 h-5" />
+                          </button>
+                        </>
+                      )}
+
+                      {/* Banner Caption & Dots */}
+                      <div className="absolute bottom-4 left-6 right-6 z-20 flex items-center justify-between gap-4">
+                        <span className="text-xs text-gray-300 bg-slate-950/70 backdrop-blur-md border border-white/10 px-3 py-1 rounded-full">
+                          {selectedProject.gallery[activeMediaIndex]?.caption}
+                        </span>
+
+                        {selectedProject.gallery.length > 1 && (
+                          <div className="flex items-center gap-1.5">
+                            {selectedProject.gallery.map((media, idx) => (
+                              <button
+                                key={media.src + idx}
+                                type="button"
+                                onClick={() => setActiveMediaIndex(idx)}
+                                aria-label={`View screenshot ${idx + 1}`}
+                                className={`h-2 rounded-full transition-all cursor-pointer ${idx === activeMediaIndex
+                                    ? 'w-6 bg-purple-400'
+                                    : 'w-2 bg-white/30 hover:bg-white/60'
+                                  }`}
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
                     </div>
                   );
                 })()}
@@ -620,19 +638,24 @@ export function ModernProjects() {
                   {/* Header Metadata */}
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-white bg-gradient-to-r ${selectedProject.gradient}`}
-                      >
-                        {selectedProject.category}
-                      </span>
+                      {(() => {
+                        const ModalCategoryIcon = getCategoryIcon(selectedProject.category);
+                        return (
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-white bg-gradient-to-r ${selectedProject.gradient}`}
+                          >
+                            {ModalCategoryIcon && <ModalCategoryIcon className="w-3.5 h-3.5" />}
+                            {selectedProject.category}
+                          </span>
+                        );
+                      })()}
 
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-gray-200">
                         <span
-                          className={`w-2 h-2 rounded-full ${
-                            selectedProject.status === 'Live'
+                          className={`w-2 h-2 rounded-full ${selectedProject.status === 'Live'
                               ? 'bg-emerald-400 animate-pulse'
                               : 'bg-amber-400'
-                          }`}
+                            }`}
                         ></span>
                         {selectedProject.status}
                       </span>
@@ -651,11 +674,10 @@ export function ModernProjects() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('video')}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                            activeTab === 'video'
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${activeTab === 'video'
                               ? 'bg-rose-500 text-white shadow-md shadow-rose-500/30'
                               : 'bg-rose-500/15 border border-rose-500/35 text-rose-300 hover:bg-rose-500/25 hover:text-white'
-                          }`}
+                            }`}
                         >
                           <PlayCircle className="w-3.5 h-3.5" />
                           {selectedProject.videos.length > 1
@@ -670,11 +692,10 @@ export function ModernProjects() {
                         <img
                           src={selectedProject.logo}
                           alt={`${selectedProject.title} logo`}
-                          className={`w-14 h-14 md:w-16 md:h-16 border border-white/15 shrink-0 shadow-lg ${
-                            selectedProject.logoShape === 'circle'
+                          className={`w-14 h-14 md:w-16 md:h-16 border border-white/15 shrink-0 shadow-lg ${selectedProject.logoShape === 'circle'
                               ? 'rounded-full object-cover'
                               : 'rounded-2xl object-contain bg-slate-950/80 p-1.5'
-                          }`}
+                            }`}
                         />
                       )}
                       <div>
@@ -720,24 +741,24 @@ export function ModernProjects() {
                       { id: 'architecture' as const, label: 'Tech Stack', icon: Cpu },
                       ...(selectedProject.videos && selectedProject.videos.length > 0
                         ? [
-                            {
-                              id: 'video' as const,
-                              label:
-                                selectedProject.videos.length > 1
-                                  ? `Demo Videos (${selectedProject.videos.length})`
-                                  : 'Promo Video',
-                              icon: PlayCircle,
-                            },
-                          ]
+                          {
+                            id: 'video' as const,
+                            label:
+                              selectedProject.videos.length > 1
+                                ? `Demo Videos (${selectedProject.videos.length})`
+                                : 'Promo Video',
+                            icon: PlayCircle,
+                          },
+                        ]
                         : []),
                       ...(parseGithubRepo(selectedProject.githubUrl)
                         ? [
-                            {
-                              id: 'commits' as const,
-                              label: 'GitHub Commits',
-                              icon: GitCommitHorizontal,
-                            },
-                          ]
+                          {
+                            id: 'commits' as const,
+                            label: 'GitHub Commits',
+                            icon: GitCommitHorizontal,
+                          },
+                        ]
                         : []),
                     ].map((tab) => {
                       const Icon = tab.icon;
@@ -748,11 +769,10 @@ export function ModernProjects() {
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                            isActive
+                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${isActive
                               ? 'bg-white/15 text-white border border-white/20'
                               : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
-                          }`}
+                            }`}
                         >
                           <Icon className="w-4 h-4" />
                           {tab.label}
@@ -879,11 +899,10 @@ export function ModernProjects() {
                                   key={clip.src}
                                   type="button"
                                   onClick={() => setActiveVideoIndex(idx)}
-                                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border cursor-pointer ${
-                                    idx === activeVideoIndex
+                                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border cursor-pointer ${idx === activeVideoIndex
                                       ? `bg-gradient-to-r ${selectedProject.gradient} text-white border-transparent shadow-md`
                                       : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10 hover:text-white'
-                                  }`}
+                                    }`}
                                 >
                                   <PlayCircle className="w-4 h-4 shrink-0" />
                                   <span>{clip.title}</span>
